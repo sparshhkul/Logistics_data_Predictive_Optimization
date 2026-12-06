@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="Predictive Logistics — model evaluation"><title>Predictive Logistics — model evaluation</title>
+<rect x="1" y="1" width="1198" height="318" rx="13" fill="#171629" stroke="#3A3754" stroke-width="2"/>
+<g font-family="Consolas,Liberation Mono,monospace"><text x="48" y="52" font-size="15" fill="#B9A9F9" letter-spacing="2">EXPERIMENT / REGRESSION</text><text x="1097" y="52" font-size="12" text-anchor="end" fill="#A49BBF">HOLDOUT EVALUATION</text></g>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="46" y="117" fill="#F1F0FA" font-size="52" font-weight="700">Predictive</text><text x="46" y="174" fill="#A78BFA" font-size="52" font-weight="700">Logistics</text>
+<text x="48" y="217" fill="#C7C2DE" font-size="20">Shipping duration prediction.</text>
+<text x="48" y="246" fill="#9F99BB" font-size="16">Linear Regression · Decision Tree · Random Forest</text>
+<g><rect x="48" y="267" width="235" height="30" rx="5" fill="#29233F" stroke="#4A3E71"/><text x="59" y="287" fill="#D6C9FD" font-size="14" font-weight="600">36,104 holdout records</text></g>
+</g>
+<g transform="translate(590 73)" font-family="Arial,Helvetica,sans-serif">
+<rect width="560" height="224" rx="10" fill="#201D33" stroke="#423B60"/>
+<text x="23" y="28" fill="#F1F0FA" font-size="17" font-weight="700">Observed holdout RMSE</text><text x="23" y="48" fill="#B4ABC9" font-size="13">Days · lower is better</text>
+<text x="23" y="80" fill="#C8C0E6" font-size="15" font-weight="600">Median baseline</text><rect x="23" y="91" width="480" height="20" rx="4" fill="#302B46"/><rect x="23" y="91" width="405.60" height="20" rx="4" fill="#74699D"/><text x="537" y="106" text-anchor="end" fill="#DDD4F5" font-size="16" font-weight="700">1.690</text>
+<text x="23" y="142" fill="#E6DDFF" font-size="15" font-weight="600">Random Forest</text><rect x="23" y="153" width="480" height="20" rx="4" fill="#302B46"/><rect x="23" y="153" width="304.08" height="20" rx="4" fill="#A78BFA"/><text x="537" y="168" text-anchor="end" fill="#E8DFFF" font-size="16" font-weight="700">1.267</text>
+<rect x="23" y="188" width="245" height="25" rx="5" fill="#2E2846"/><text x="35" y="205" fill="#C4B5FD" font-size="13" font-weight="600">≈25% lower RMSE than baseline</text>
+</g>
+<circle cx="1128" cy="47" r="5" fill="#A78BFA"><animate attributeName="opacity" values=".35;1;.35" dur="2.3s" repeatCount="indefinite"/></circle></svg>
