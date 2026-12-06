@@ -1,75 +1,81 @@
-# Week 4: Logistics Predictive Modeling and Optimization
+![Logistics Predictive Modeling & Optimization](assets/project-banner.svg)
 
-## Project Overview
-This project predicts actual shipping duration in days using regression models trained on the DataCo logistics dataset. It compares a baseline with Linear Regression, Decision Tree, and Random Forest models, tunes a Decision Tree with time-series cross-validation, evaluates held-out predictions, and proposes operational optimization opportunities.
+# Logistics Predictive Modeling & Optimization
 
-## Problem Definition
-- **Target:** `Days for shipping (real)`
-- **Dataset:** `data/DataCo_Logistics_Cleaned.csv`
-- **Dataset size:** 180,519 records and 45 columns
-- **Split:** Chronological training period followed by a later 20% holdout test set
-- **Training efficiency:** An evenly spaced sample of up to 60,000 rows from the earlier training period is used for model fitting; all 36,104 later holdout rows are used for final evaluation.
+A shipping-duration prediction case study comparing regression models on a chronological holdout. Developed during YuvaIntern Week 4 to explore how machine learning can support logistics planning.
 
-## Leakage Prevention
-The model excludes post-outcome fields such as `shipping date (DateOrders)`, `Delivery Status`, `Late_delivery_risk`, `Delivery Delay`, and `Is Delayed`. Scheduled shipping duration is retained because it is generally available at order time. Confirm feature availability before any real deployment.
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit-learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white) ![Matplotlib](https://img.shields.io/badge/Matplotlib-2563EB?style=flat-square&logo=python&logoColor=white)
 
-## Models and Metrics
-Models compared: Median Baseline, Linear Regression, Decision Tree, Random Forest, and a tuned Decision Tree. Evaluation metrics are:
-- **MAE:** Average absolute prediction error in days.
-- **RMSE:** Error metric that penalizes larger mistakes more strongly.
-- **R²:** Variation explained relative to a mean-prediction baseline.
+## Model performance
 
-The script chooses the best model by measured holdout RMSE. The report includes the measured results and cautions that retrospective metrics do not guarantee future performance.
+**Random Forest** achieved the lowest observed holdout RMSE across the compared models.
 
-## Project Structure
-```text
-Week4_Logistics_Predictive_Optimization/
-├── data/
-│   └── DataCo_Logistics_Cleaned.csv
-├── src/
-│   └── train_model.py
-├── outputs/
-│   ├── figures/
-│   └── test_predictions.csv
-├── reports/
-│   ├── model_comparison.csv
-│   ├── model_summary.json
-│   ├── top_feature_importance.csv
-│   └── shipping_mode_test_summary.csv
-├── models/
-│   └── best_shipping_duration_model.joblib
-├── requirements.txt
-├── README.md
-├── create_report.py
-└── Week4_Logistics_Predictive_Optimization_Report.docx
-```
+| Model | MAE (days) | RMSE (days) | R² |
+|---|---:|---:|---:|
+| **Random Forest** | **0.986** | **1.267** | **0.386** |
+| Tuned Decision Tree | 1.004 | 1.285 | 0.368 |
+| Decision Tree | 1.009 | 1.303 | 0.350 |
+| Linear Regression | 1.038 | 1.327 | 0.325 |
+| Median baseline | 1.393 | 1.690 | -0.094 |
 
-## Run Locally
-Use Python 3.10 or newer. From the project root:
+Random Forest's observed RMSE was approximately **25% lower than the median baseline** on this holdout. These are retrospective results, not a forecast of live performance.
+
+[Model comparison CSV](reports/model_comparison.csv) · [Experiment summary](reports/model_summary.json) · [Full project report](Week4_Logistics_Predictive_Optimization_Report.docx)
+
+## Evaluation visuals
+
+| Model comparison | Actual vs. predicted |
+|---|---|
+| ![RMSE comparison](outputs/figures/01_model_comparison_rmse.png) | ![Actual versus predicted shipping duration](outputs/figures/02_actual_vs_predicted.png) |
+| Residual distribution | Feature importance |
+| ![Residual distribution](outputs/figures/03_residual_distribution.png) | ![Feature importance](outputs/figures/04_feature_importance.png) |
+
+## Experimental design
+
+| Component | Details |
+|---|---|
+| Dataset | DataCo Logistics; 180,519 records, 45 columns |
+| Target | Actual shipping duration in days |
+| Split | 144,415 earlier records; 36,104 later holdout records |
+| Fit sample | 60,000 evenly spaced records from the earlier period |
+| Tuning | Decision Tree with time-series cross-validation |
+| Leakage control | Excludes delivery status, shipping date, late-delivery risk, delay and delayed flag |
+
+The chronological split better reflects forecasting from earlier observations than a random split. Scheduled shipping duration is retained as a generally known order-time feature; real deployment requires confirming availability of all features.
+
+## Repository guide
+
+| Location | Purpose |
+|---|---|
+| [src/train_model.py](src/train_model.py) | Training and evaluation workflow |
+| [reports/](reports/) | Metrics, feature importance and shipping-mode summaries |
+| [outputs/](outputs/) | Evaluation plots and predictions |
+| [models/](models/) | Saved preprocessing/model pipeline |
+| [requirements.txt](requirements.txt) | Python dependencies |
+
+## Run locally
+
+Use Python 3.10 or newer.
 
 ```bash
-python -m venv venv
-venv\Scripts\activate
+git clone https://github.com/sparshhkul/Logistics_data_Predictive_Optimization.git
+cd Logistics_data_Predictive_Optimization
+python -m venv .venv
+# Activate .venv (Windows: .venv\\Scripts\\activate; macOS/Linux: source .venv/bin/activate)
 pip install -r requirements.txt
 python src/train_model.py
 ```
 
-On macOS/Linux, activate the environment with `source venv/bin/activate` instead.
+## Business application and limitations
 
-## Key Outputs
-- `reports/model_comparison.csv` — MAE, RMSE, and R² for each model.
-- `reports/model_summary.json` — split details, selected model, and tuning results.
-- `reports/top_feature_importance.csv` — feature importance for the selected tree-based model.
-- `outputs/test_predictions.csv` — actual and predicted values with absolute errors.
-- `outputs/figures/` — model comparison, actual-versus-predicted, residual, and feature-importance charts.
-- `models/best_shipping_duration_model.joblib` — fitted preprocessing/model pipeline.
+Use predictions as a decision-support signal for workload planning and prioritizing manual reviews. Monitor errors across shipment modes and regions. The final holdout was used to compare and select models; an independent future test would be needed for unbiased deployment evaluation. Actual route and cost optimization requires road distances, traffic, carrier pricing, vehicle capacity and delivery constraints. No real cost savings or causal impact are claimed.
 
-## Optimization Opportunities
-Use predictions to prioritize orders for review, plan workload, and monitor errors by shipping mode and region. Do not automatically reroute shipments based only on this model. True route or cost optimization requires additional data such as road-network distances, traffic, carrier prices, vehicle capacity, and delivery constraints.
+## Related work
 
-## Limitations
-The model's performance is retrospective and may change over time. The available dataset does not contain all operational inputs required for causal conclusions, live route planning, or verified cost-savings calculations. Recommendations should be tested through a controlled pilot and monitored before production use.
+[Logistics intelligence](https://github.com/sparshhkul/Logistics_Analysis) · [Exploratory visual analytics](https://github.com/sparshhkul/Logistic_EDA_-_visualization)
 
-## Author
-**Sparsh Kulshrestha**  
-MCA | Python | Data Analysis | Predictive Modeling
+---
+
+**Sparsh Kulshrestha** · MCA · Applied data & AI
+
+[GitHub profile](https://github.com/sparshhkul) · [LinkedIn](https://www.linkedin.com/in/sparsh-kulshrestha-95555124a)
