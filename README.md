@@ -1,4 +1,4 @@
-![Logistics Predictive Modeling & Optimization](assets/project-banner-white-v3.svg)
+![Logistics Predictive Modeling & Optimization](assets/project-banner-motion-v5.svg)
 
 # Logistics Predictive Modeling & Optimization
 
